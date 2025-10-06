@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build-A-Prompt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="language-toggle">
+                <button id="langBtn" class="lang-btn" onclick="toggleLanguage()">
+                    <span id="langIcon">🇪🇸</span> <span id="langText">Español</span>
+                </button>
+            </div>
+            <h1 data-i18n="header.title">🚀 Landing Page Prompt Generator</h1>
+            <p class="subtitle" data-i18n="header.subtitle">Transform your startup idea into a world-class landing page prompt</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label" data-i18n="steps.step1">Project Info</div>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label" data-i18n="steps.step2">Value & Hypothesis</div>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label" data-i18n="steps.step3">Generate Prompt</div>
+            </div>
+        </div>
+
+        <form id="promptForm">
+            <div class="form-step active" data-step="1">
+                <h2 data-i18n="form.step1.title">Tell us about your startup idea</h2>
+
+                <div class="form-group">
+                    <label for="projectName" data-i18n="form.step1.projectName">Project Name</label>
+                    <input type="text" id="projectName" name="projectName" required data-i18n-placeholder="form.step1.projectNamePlaceholder">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectStatement" data-i18n="form.step1.projectStatement">Project Statement</label>
+                    <textarea id="projectStatement" name="projectStatement" required rows="4"
+                        data-i18n-placeholder="form.step1.projectStatementPlaceholder"></textarea>
+                    <small data-i18n="form.step1.projectStatementExample">Example: TaskFlow is a project management tool designed for remote teams. We help distributed teams stay aligned and productive through intelligent task prioritization and real-time collaboration.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetAudience" data-i18n="form.step1.targetAudience">Target Audience</label>
+                    <input type="text" id="targetAudience" name="targetAudience" required
+                        data-i18n-placeholder="form.step1.targetAudiencePlaceholder">
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="nextStep(2)" data-i18n="buttons.nextStep">Next Step →</button>
+            </div>
+
+            <div class="form-step" data-step="2">
+                <h2 data-i18n="form.step2.title">Value Proposition & Hypothesis</h2>
+
+                <div class="form-group">
+                    <label for="valueDeclaration" data-i18n="form.step2.valueDeclaration">Value Declaration</label>
+                    <textarea id="valueDeclaration" name="valueDeclaration" required rows="4"
+                        data-i18n-placeholder="form.step2.valueDeclarationPlaceholder"></textarea>
+                    <small data-i18n="form.step2.valueDeclarationExample">Example: Unlike traditional project management tools, TaskFlow uses AI to automatically prioritize tasks based on team capacity and project deadlines, reducing planning time by 70%.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="hypothesis" data-i18n="form.step2.hypothesis">Hypothesis Validation Sheet</label>
+                    <textarea id="hypothesis" name="hypothesis" required rows="6"
+                        data-i18n-placeholder="form.step2.hypothesisPlaceholder"></textarea>
+                    <small data-i18n="form.step2.hypothesisExample">Example:
+• Hypothesis: Remote teams struggle with task prioritization and need an AI-powered solution
+• Validation metric: 100 email signups in first month
+• Success criteria: 20% of signups book a demo call</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="keyFeatures" data-i18n="form.step2.keyFeatures">Key Features (3-5 main features)</label>
+                    <textarea id="keyFeatures" name="keyFeatures" required rows="4"
+                        data-i18n-placeholder="form.step2.keyFeaturesPlaceholder"></textarea>
+                    <small data-i18n="form.step2.keyFeaturesExample">Example:
+• AI-powered task prioritization
+• Real-time team collaboration
+• Automated status updates</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="cta" data-i18n="form.step2.cta">Call-to-Action Goal</label>
+                    <select id="cta" name="cta" required>
+                        <option value="" data-i18n="form.step2.ctaOptions.select">Select your primary goal</option>
+                        <option value="email" data-i18n="form.step2.ctaOptions.email">Collect email signups</option>
+                        <option value="waitlist" data-i18n="form.step2.ctaOptions.waitlist">Build a waitlist</option>
+                        <option value="demo" data-i18n="form.step2.ctaOptions.demo">Book demo calls</option>
+                        <option value="early-access" data-i18n="form.step2.ctaOptions.earlyAccess">Early access registration</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="previousStep(1)" data-i18n="buttons.back">← Back</button>
+                    <button type="button" class="btn btn-primary" onclick="generatePrompt()" data-i18n="buttons.generatePrompt">Generate Prompt ✨</button>
+                </div>
+            </div>
+
+            <div class="form-step" data-step="3">
+                <h2 data-i18n="form.step3.title">Your World-Class Landing Page Prompt</h2>
+                <p class="success-message" data-i18n="form.step3.successMessage">🎉 Your custom prompt has been generated! Copy it and use it with any AI tool to create your landing page.</p>
+
+                <div class="prompt-output" id="promptOutput"></div>
+
+                <div class="platform-section">
+                    <h3 data-i18n="form.step3.platformTitle">Run your prompt on:</h3>
+                    <div class="platform-buttons">
+                        <button type="button" class="platform-btn lovable-btn" onclick="openOnLovable()">
+                            <span class="platform-icon">💜</span>
+                            <span class="platform-name">Lovable</span>
+                        </button>
+                        <button type="button" class="platform-btn bolt-btn" onclick="openOnBolt()">
+                            <span class="platform-icon">⚡</span>
+                            <span class="platform-name">Bolt</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="previousStep(2)" data-i18n="buttons.editInfo">← Edit Information</button>
+                    <button type="button" class="btn btn-primary" onclick="copyPrompt()" data-i18n="buttons.copyPrompt">📋 Copy Prompt</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()" data-i18n="buttons.startOver">Start Over</button>
+                </div>
+
+                <div id="copyFeedback" class="copy-feedback" data-i18n="messages.copied">Prompt copied to clipboard! ✓</div>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
